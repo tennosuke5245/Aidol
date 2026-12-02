@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Plus, Trash, Sparkle, PencilSimple, Image as ImageIcon, X, LockSimple, LockSimpleOpen, Check } from '@phosphor-icons/react';
+import { Plus, Trash, PencilSimple, Image as ImageIcon, X, LockSimple, LockSimpleOpen, Check, ImageSquare } from '@phosphor-icons/react';
 import { assetFor } from '../api';
 import { useT } from '../i18n';
 import { L } from '../lib-i18n';
@@ -120,7 +120,7 @@ export function GearPanel({ draft, edit, project, outfitId, onOutfit, hasPortrai
         const on = Boolean(wearing(part)?.enabled);
         return <article key={part.id} className={`gear ${on ? '' : 'is-off'}`}>
           <button type="button" className="gear-art" onClick={() => (asset ? onPreview(asset, part.name) : onEditPart(part))} aria-label={asset ? t('creator.gear.zoom', { name: part.name }) : t('creator.gear.edit', { name: part.name })}>
-            {asset ? <img src={asset.url} alt="" /> : <span className="gear-empty"><Sparkle size={22} weight="light" /><small>{t('creator.gear.noDesign')}</small></span>}
+            {asset ? <img src={asset.url} alt="" /> : <span className="gear-empty"><ImageSquare size={22} weight="light" /><small>{t('creator.gear.noDesign')}</small></span>}
           </button>
           <div className="gear-info"><b>{part.name}</b><small>{kindLabels[part.kind] || kindLabels.other}</small></div>
           <div className="gear-actions">

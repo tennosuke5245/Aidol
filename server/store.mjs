@@ -338,12 +338,12 @@ export class ProjectStore {
     if (this.demo && !trashed && !folders.some((entry) => entry.isDirectory())) {
       const createdAt = now();
       const character = demoCharacter();
-      const assets = ['sheet', 'hair', 'coat', 'pants', 'boots', 'clasp'].map((part) => ({
-        id: `demo-rin-${part}`, url: `/assets/rin-${part}.png`, name: part === 'sheet' ? '凜・角色設定稿' : character.components[part].name,
+      const assets = ['sheet', 'hair', 'shirt', 'apron', 'shorts', 'shoes', 'pen'].map((part) => ({
+        id: `demo-rin-${part}`, url: `/assets/rin-${part}.png`, name: part === 'sheet' ? '琳・角色設定稿' : character.components[part].name,
         targetId: part === 'sheet' ? 'character' : part, role: 'design', view: 'front', version: 1, createdAt,
         source: 'demo', sourceFile: `rin-${part}.png`,
       }));
-      const state = { id: 'rin', name: '凜', createdAt, updatedAt: createdAt, character, assets, jobs: [], candidates: [], proposals: [], history: [], syncTargets: [], canvasAnnotations: [] };
+      const state = { id: 'rin', name: '琳', createdAt, updatedAt: createdAt, character, assets, jobs: [], candidates: [], proposals: [], history: [], syncTargets: [], canvasAnnotations: [] };
       this._history(state, '建立範例角色', 'demoCreated');
       await this._save(state);
     }

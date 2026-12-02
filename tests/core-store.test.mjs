@@ -437,10 +437,11 @@ test('範例圖片晚到仍可凍結，來源後續變更不影響採用稿與�
   assert.equal((await store.getProject('rin')).assets[0].url, '/assets/rin-sheet.png');
   await fs.writeFile(path.join(assetDir, 'rin-sheet.png'), png);
   await fs.writeFile(path.join(assetDir, 'rin-hair.png'), png);
-  await fs.writeFile(path.join(assetDir, 'rin-clasp.png'), png);
-  await fs.writeFile(path.join(assetDir, 'rin-coat.png'), png);
-  await fs.writeFile(path.join(assetDir, 'rin-pants.png'), png);
-  await fs.writeFile(path.join(assetDir, 'rin-boots.png'), png);
+  await fs.writeFile(path.join(assetDir, 'rin-shirt.png'), png);
+  await fs.writeFile(path.join(assetDir, 'rin-apron.png'), png);
+  await fs.writeFile(path.join(assetDir, 'rin-shorts.png'), png);
+  await fs.writeFile(path.join(assetDir, 'rin-shoes.png'), png);
+  await fs.writeFile(path.join(assetDir, 'rin-pen.png'), png);
   const hydrated = await store.getProject('rin');
   assert.equal(hydrated.assets[0].url, '/api/projects/rin/assets/demo-rin-sheet');
   await fs.writeFile(path.join(assetDir, 'rin-sheet.png'), Buffer.from('來源已改變'));

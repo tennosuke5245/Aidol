@@ -48,7 +48,7 @@ button.node-status { cursor: pointer; }
 .part-art > img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .part-art .crop-thumb { width: 100%; }
 .part-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(200, 208, 255, .06); color: var(--text-3); }
-.part-flag { position: absolute; left: 8px; top: 8px; padding: 1px 7px; border-radius: 999px; background: rgba(13, 15, 28, .8); font-size: 11px; color: var(--text-2); }
+.part-flag { position: absolute; left: 8px; top: 8px; padding: 1px 7px; border-radius: 999px; background: rgba(13, 15, 28, .8); font-size: 12px; color: var(--text-2); }
 .part-flag:empty { display: none; }
 .part-caption { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 9px 12px 10px; }
 .part-caption b { max-width: 100%; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -73,7 +73,7 @@ button.node-status { cursor: pointer; }
 .link-port { fill: var(--surface-2); stroke: rgba(225, 230, 250, .7); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .link-edge.is-focused .link-port { fill: var(--gold); stroke: var(--gold); }
 @keyframes edge-draw { to { stroke-dashoffset: 0; } }
-.canvas-relationship-label { position: absolute; padding: 1px 8px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--line-2); font-size: 11.5px; color: var(--text-2); pointer-events: none; white-space: nowrap; }
+.canvas-relationship-label { position: absolute; padding: 1px 8px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--line-2); font-size: 12px; color: var(--text-2); pointer-events: none; white-space: nowrap; }
 .canvas-relationship-label.is-focused { border-color: rgba(229, 194, 122, .6); color: var(--gold-2); }
 
 /* 畫布註記：便利貼（文楷手寫）、說明、參考卡 */
@@ -88,7 +88,7 @@ button.node-status { cursor: pointer; }
 .annotation-text.tone-rose { color: var(--rose); }
 .annotation-reference { padding: 0; background: none; }
 .canvas-annotation.is-selected { outline: 2px solid var(--gold); outline-offset: 4px; }
-.annotation-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; font-size: 11px; letter-spacing: .08em; opacity: .75; }
+.annotation-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; font-size: 12px; letter-spacing: .08em; opacity: .75; }
 .annotation-card-controls { display: flex; gap: 2px; opacity: 0; transition: opacity var(--dur); }
 .canvas-annotation:hover .annotation-card-controls, .canvas-annotation.is-selected .annotation-card-controls, .canvas-annotation:focus-within .annotation-card-controls { opacity: 1; }
 .annotation-card-controls button { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 5px; background: rgba(255, 255, 255, .14); color: inherit; }
@@ -123,7 +123,7 @@ button.node-status { cursor: pointer; }
 .annotation-spinner { animation: spin 900ms linear infinite; }
 .canvas-formal-reference { display: flex; flex-direction: column; gap: 6px; }
 .canvas-formal-reference.is-selected .annotation-preview { outline: 2px solid var(--gold); outline-offset: 3px; }
-.formal-reference-caption span { font-size: 11px; color: var(--gold); }
+.formal-reference-caption span { font-size: 12px; color: var(--gold); }
 .formal-reference-caption h3 { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--text); }
 .formal-reference-caption p { font-size: 12px; color: var(--text-3); }
 
@@ -159,8 +159,8 @@ button.node-status { cursor: pointer; }
 .inspector-views figure { margin: 0; display: flex; flex-direction: column; gap: 4px; }
 .inspector-views button { padding: 0; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: #20253D; aspect-ratio: 1; cursor: zoom-in; }
 .inspector-views img { width: 100%; height: 100%; object-fit: cover; }
-.inspector-views figcaption { font-size: 11.5px; color: var(--text-3); text-align: center; }
-.inspector-views .is-missing { display: grid; place-items: center; aspect-ratio: 1; border: 1px dashed var(--line-2); border-radius: 8px; font-size: 11.5px; color: var(--text-3); }
+.inspector-views figcaption { font-size: 12px; color: var(--text-3); text-align: center; }
+.inspector-views .is-missing { display: grid; place-items: center; aspect-ratio: 1; border: 1px dashed var(--line-2); border-radius: 8px; font-size: 12px; color: var(--text-3); }
 .inspector-draw { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
 .inspector-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); }
 .inspector-foot label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
@@ -189,7 +189,7 @@ button.node-status { cursor: pointer; }
 .view-art.is-pending small { font-size: 12px; color: var(--text-2); }
 .view-node.is-error .view-art.is-pending { color: var(--rose); }
 .view-node.is-splitting { border-style: dashed; }
-.view-flag { position: absolute; left: 6px; top: 6px; display: inline-flex; align-items: center; gap: 4px; max-width: calc(100% - 12px); padding: 2px 7px; border-radius: 999px; background: rgba(13, 15, 28, .86); color: var(--gold-2); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.view-flag { position: absolute; left: 6px; top: 6px; display: inline-flex; align-items: center; gap: 4px; max-width: calc(100% - 12px); padding: 2px 7px; border-radius: 999px; background: rgba(13, 15, 28, .86); color: var(--gold-2); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .view-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 4px 6px 4px 12px; }
 .view-foot b { font-size: 14px; font-weight: 600; }
 .view-adjust { width: 32px; height: 32px; color: var(--text-2); }
@@ -240,12 +240,12 @@ button.node-status { cursor: pointer; }
 .view-dialog-refs { display: flex; gap: 10px; }
 .view-dialog-refs figure { display: flex; flex-direction: column; gap: 4px; width: 112px; margin: 0; }
 .view-dialog-refs img { width: 100%; height: 150px; object-fit: contain; border-radius: 8px; background: #1A1E33; }
-.view-dialog-refs figcaption { font-size: 11.5px; line-height: 1.4; color: var(--text-3); }
+.view-dialog-refs figcaption { font-size: 12px; line-height: 1.4; color: var(--text-3); }
 .view-dialog-refs .is-old img { opacity: .55; }
 
 /* 角度節點放大後的細節：標註數、點圖打開「並排看」的提示；加的角度可以拿掉。 */
-.view-notes-count { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--on-gold); background: var(--gold); }
-.view-open-hint { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; color: var(--text); background: rgba(12, 14, 28, .78); opacity: 0; transition: opacity var(--dur) var(--ease); }
+.view-notes-count { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--on-gold); background: var(--gold); }
+.view-open-hint { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 12px; color: var(--text); background: rgba(12, 14, 28, .78); opacity: 0; transition: opacity var(--dur) var(--ease); }
 .view-art:hover .view-open-hint, .view-art:focus-visible .view-open-hint { opacity: 1; }
 .graph-canvas.is-far .view-open-hint, .graph-canvas.is-far .view-notes-count { display: none; }
 
@@ -254,13 +254,13 @@ button.node-status { cursor: pointer; }
 .views-add-button { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px; border: 0; background: transparent; color: var(--text-2); cursor: pointer; text-align: center; }
 .views-add-button:hover { color: var(--text); background: rgba(200, 208, 255, .04); }
 .views-add-button b { font-size: 14px; font-weight: 600; }
-.views-add-button small { font-size: 11.5px; line-height: 1.5; color: var(--text-3); }
+.views-add-button small { font-size: 12px; line-height: 1.5; color: var(--text-3); }
 .views-add-menu { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px 10px; }
 .views-add-menu > b { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
 .views-add-option { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 9px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); cursor: pointer; text-align: left; }
 .views-add-option:hover { border-color: var(--line-3); background: var(--surface-3); }
 .views-add-option span { font-size: 13px; font-weight: 600; }
-.views-add-option small { font-size: 11px; line-height: 1.45; color: var(--text-3); }
+.views-add-option small { font-size: 12px; line-height: 1.45; color: var(--text-3); }
 .views-add-menu .btn { margin-top: auto; }
 .graph-canvas.is-far .views-add-button small { display: none; }
 .graph-canvas.is-far .views-add-button b { font-size: 20px; }
@@ -271,7 +271,7 @@ button.node-status { cursor: pointer; }
 .view-dialog-notes > span { font-size: 12.5px; color: var(--text-2); }
 .view-dialog-notes ol { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; width: 100%; }
 .view-dialog-notes li { display: flex; gap: 6px; font-size: 12.5px; line-height: 1.5; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.view-dialog-notes li b { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; color: var(--on-gold); background: var(--gold); }
+.view-dialog-notes li b { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 12px; color: var(--on-gold); background: var(--gold); }
 .view-dialog-notes li.is-more { color: var(--text-3); }
 
 /* 並排看（全螢幕）：左邊所有角度並排、腳底對齊，右邊是標註。 */

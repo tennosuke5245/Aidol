@@ -1,0 +1,21 @@
+{
+  "menu": "Moving puppet (prototype)",
+  "title": "Moving puppet (prototype)",
+  "hint": "An engine prototype. For now it only has the sample character {{name}}. Drag the sliders to turn his head or close his eyes, or poke him to see him bounce back.",
+  "canvasLabel": "{{name}} puppet",
+  "loading": "Loading the puppet",
+  "noWebgl": "This browser doesn't support WebGL2, so the puppet can't be drawn.",
+  "error": "Couldn't load the puppet: {{reason}}",
+  "fps": "{{fps}} fps",
+  "idle": "Move on its own",
+  "follow": "Follow the cursor",
+  "slider": {
+    "yaw": "Turn",
+    "pitch": "Up / down",
+    "roll": "Tilt",
+    "eyes": "Eyes open"
+  },
+  "percent": "{{value}}%",
+  "signed": "{{value}}",
+  "reset": "Face front"
+}

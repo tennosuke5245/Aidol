@@ -151,7 +151,10 @@ const dynamicKeys = {
   'canvas.annotation.placeholder': ['note', 'text'],
   'canvas.annotation.emptyHint': ['note', 'text'],
   'creator.categories': ['persona', 'species', 'body', 'hair', 'face', 'outfit', 'color', 'gear', 'style'],
-  'creator.hints': ['persona', 'species', 'body', 'hair', 'face', 'outfit', 'color', 'gear', 'style'],
+  // 2026-11-24：只留真的有東西要說的幾頁（和 Creator.jsx 的 hintedPages 一致）。
+  'creator.hints': ['species', 'outfit', 'color', 'gear', 'style'],
+  'creator.species.feature': ['ears', 'horns', 'tail', 'wings'],
+  'creator.species.featureOwn': ['ears', 'horns', 'tail', 'wings'],
   'creator.species': ['ears', 'horns', 'tail', 'wings'],
   'creator.style.presetNotes': libraries.mixerPresets.map((preset) => preset.id),
   'creator.style.groups': libraries.mixerGroups.map((group) => group.id),
@@ -174,6 +177,7 @@ const dynamicKeys = {
   'sheet.count': ['turnaround', 'expressions', 'outfits', 'gear', 'palette'],
   'sheet.empty': ['portrait', 'profile', 'turnaround', 'expressions', 'outfits', 'gear', 'palette'],
   'sheet.themes': ['light', 'dark'],
+  'puppet.slider': ['yaw', 'pitch', 'roll', 'eyes'],
 };
 const handledElsewhere = new Set(['shared', 'errors', 'lib']);
 for (const file of sourceFiles) {

@@ -20,7 +20,7 @@ AIDOL 的程式碼以 [MIT License](LICENSE) 釋出。下列隨附素材各有�
 
 ## AI 生成的圖片
 
-- `public/assets/rin-*.png`：內建示範角色「凜」的設定稿與裝備圖，以 ChatGPT 的圖像生成（gpt-image）產生。檔案保留原本的 C2PA 來源資訊；每張圖的提示詞記錄在 `public/assets/assets-prompts.json`。
+- `public/assets/rin-*.png`：內建示範角色「琳」的設定稿與裝備圖，以 ChatGPT 的圖像生成（gpt-image）產生。設定稿與裝備圖是從 ChatGPT 頁面原尺寸取回的像素（設定稿的透明度以黑、白兩種底色算回，和原圖一致），沒有 ChatGPT 原始檔的 C2PA 來源資訊，改帶寫回專案時加上的 C2PA 來源資訊（Anthropic 簽署，標示由 Claude 提供）；每張圖的提示詞記錄在 `public/assets/assets-prompts.json`。
 - `src/assets/options/**/*.webp`：捏角色選項的中性人台縮圖，以 ChatGPT 的圖像生成逐一產生後縮小轉檔。
 
 這些圖片隨本專案以 MIT License 提供。AI 生成內容的著作權狀態依各地法律而定，使用前請自行判斷。

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MagnifyingGlassPlus, Sparkle, UserCircle, PersonSimple, Eye, TShirt, Palette, Backpack, PaintBrushBroad, WarningCircle, LockSimple, DiceFive } from '@phosphor-icons/react';
+import { MagnifyingGlassPlus, PaintBrush, UserCircle, PersonSimple, Eye, TShirt, Palette, Backpack, PaintBrushBroad, WarningCircle, LockSimple, DiceFive } from '@phosphor-icons/react';
 import { diceCategories, rollDice } from '../../shared/randomize.mjs';
 import { appearanceLines, compileBrief } from '../../shared/prompt-compiler.mjs';
 import { canonChanges, canonReferences } from '../../shared/canon.mjs';
@@ -22,6 +22,8 @@ function HairGlyph({ size = 24 }) { return <svg width={size} height={size} viewB
 function SpeciesGlyph({ size = 24 }) { return <svg width={size} height={size} viewBox="6 8 36 34" aria-hidden="true"><path d="M16.2 23.6 14.6 11.8 22.4 19.4Z M31.8 23.6 33.4 11.8 25.6 19.4Z" fill="currentColor" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" opacity=".9" /><circle cx="24" cy="29" r="8.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>; }
 
 // 名稱與說明在 creator.categories／creator.hints。
+// 面板標題下的說明：只留真的有東西要說的幾頁，其他頁的內容看標題和區塊就懂了（2026-11-24）。
+const hintedPages = new Set(['species', 'outfit', 'color', 'gear', 'style']);
 const categories = [
   { id: 'persona', Icon: UserCircle },
   { id: 'species', Icon: SpeciesGlyph },
@@ -211,7 +213,7 @@ export function Creator({ studio, project, outfitId, onOutfit, app, d }) {
         <div className="drawbar-row">
           <label className="drawbar-select"><span className="sr-only">{t('creator.draw.framing')}</span><select value={framing} onChange={event => setFraming(event.target.value)}>{L.framings.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
           <div className="count-seg" role="group" aria-label={t('creator.draw.count')}>{L.variantCounts.map(count => <button type="button" key={count} aria-pressed={variants === count} onClick={() => setVariants(count)}>×{count}</button>)}</div>
-          <button type="submit" className="draw-btn" disabled={drawing}>{drawing ? <Busy>{t('creator.draw.preparing')}</Busy> : <><Sparkle size={17} weight="fill" />{drawLabel}</>}</button>
+          <button type="submit" className="draw-btn" disabled={drawing}>{drawing ? <Busy>{t('creator.draw.preparing')}</Busy> : <><PaintBrush size={17} weight="fill" />{drawLabel}</>}</button>
         </div>
       </form>
     </main>
@@ -221,7 +223,7 @@ export function Creator({ studio, project, outfitId, onOutfit, app, d }) {
         <div className="panel-title"><h2 className="display">{currentLabel}</h2>
           {diceCategories.includes(current.id) && <button type="button" className={`icon-btn panel-dice${rolling ? ` roll-${rolling % 2}` : ''}`} title={t('creator.dice.title')} aria-label={t('creator.dice.label', { page: currentLabel })} onClick={roll}><DiceFive size={19} /></button>}
         </div>
-        <p>{t(`creator.hints.${current.id}`)}</p>
+        {hintedPages.has(current.id) && <p>{t(`creator.hints.${current.id}`)}</p>}
       </header>
       <div className="panel-body" key={current.id}>{panel}</div>
     </aside>
@@ -248,7 +250,7 @@ function DrawPartModal({ part, portraitId, busy, onClose, onDraw }) {
       <label className="field"><span>{t('creator.drawPart.note')}</span><textarea rows={3} value={note} maxLength={2000} onChange={event => setNote(event.target.value)} placeholder={part.description || t('creator.drawPart.notePlaceholder')} /></label>
       <div className="field"><span>{t('creator.drawPart.view')}</span><div className="tabs" role="group">{[['front', t('creator.drawPart.views.front')], ['back', t('creator.drawPart.views.back')], ['detail', t('creator.drawPart.views.detail')]].map(([id, label]) => <button type="button" key={id} aria-selected={view === id} onClick={() => setView(id)}>{label}</button>)}</div></div>
       <div className="field"><span>{t('creator.drawPart.count')}</span><div className="count-seg" role="group">{L.variantCounts.map(value => <button type="button" key={value} aria-pressed={count === value} onClick={() => setCount(value)}>×{value}</button>)}</div></div>
-      <button type="submit" className="btn btn-primary btn-lg" disabled={busy}>{busy ? <Busy>{t('creator.draw.preparing')}</Busy> : <><Sparkle size={16} weight="fill" />{t('creator.draw.start')}</>}</button>
+      <button type="submit" className="btn btn-primary btn-lg" disabled={busy}>{busy ? <Busy>{t('creator.draw.preparing')}</Busy> : <><PaintBrush size={16} weight="fill" />{t('creator.draw.start')}</>}</button>
     </form>
   </Modal>;
 }

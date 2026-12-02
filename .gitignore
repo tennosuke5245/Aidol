@@ -31,6 +31,7 @@
 !/src-tauri/
 !/tests/
 !/worker/
+!/puppet/
 
 # 只公開產品自己的 AIDOL Skill（交接給 Codex 用）；開發 AIDOL 用的 skills 留在本機
 /.agents/*
@@ -56,6 +57,7 @@ design-qa*
 /src-tauri/.icons-v3-tmp/
 
 # 建置產物
+/puppet/target/
 /src-tauri/target/
 /src-tauri/binaries/
 /src-tauri/resources/

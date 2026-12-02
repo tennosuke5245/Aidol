@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Sparkle, Trash, X } from '@phosphor-icons/react';
+import { Trash, X, ImageSquare, PaintBrush } from '@phosphor-icons/react';
 import { assetFor } from './api';
 import { CharacterGraph, kindNames } from './CharacterGraph';
 import { CropThumb } from './CropThumb';
@@ -130,7 +130,7 @@ function PartInspector({ project, draft, edit, outfitId, part, app, onClose }) {
       <div className="inspector-art">
         {design ? <img src={design.url} alt={t('canvas.part.designAlt', { name: part.name })} />
           : cropAsset ? <CropThumb url={cropAsset.url} crop={part.crop} aspect={4 / 3} alt={t('canvas.part.cropAlt', { name: part.name })} />
-            : <span className="part-icon"><Sparkle size={30} weight="light" /></span>}
+            : <span className="part-icon"><ImageSquare size={30} weight="light" /></span>}
       </div>
       {!design && <p className="inspector-note">{cropAsset ? t('canvas.inspector.cropNote') : t('canvas.inspector.noDesign')}</p>}
       {jobs.map(({ job, view: state }) => <button type="button" key={job.id} className={`rack-item tone-${state.tone}`} onClick={() => app.openSummon(job.id)}><span className="rack-copy"><b>{state.action === 'handoff' && job.status !== 'failed' ? t('canvas.status.sendInCodex') : sharedText(state.labelKey, state.labelParams, state.label)}</b><small>{t('canvas.inspector.openJob')}</small></span></button>)}
@@ -146,7 +146,7 @@ function PartInspector({ project, draft, edit, outfitId, part, app, onClose }) {
         <textarea rows={2} maxLength={2000} value={note} onChange={event => setNote(event.target.value)} placeholder={part.description || t('canvas.inspector.notePlaceholder')} aria-label={t('canvas.inspector.noteAria')} />
         <div className="drawbar-row">
           <div className="count-seg" role="group" aria-label={t('canvas.inspector.count')}>{L.variantCounts.map(value => <button type="button" key={value} aria-pressed={count === value} onClick={() => setCount(value)}>×{value}</button>)}</div>
-          <button type="button" className="btn btn-primary" style={{ marginLeft: 'auto' }} disabled={drawing || !portrait} title={portrait ? '' : t('canvas.inspector.needPortrait')} onClick={draw}>{drawing ? <Busy>{t('canvas.inspector.preparing')}</Busy> : <><Sparkle size={15} weight="fill" />{t('canvas.inspector.draw')}</>}</button>
+          <button type="button" className="btn btn-primary" style={{ marginLeft: 'auto' }} disabled={drawing || !portrait} title={portrait ? '' : t('canvas.inspector.needPortrait')} onClick={draw}>{drawing ? <Busy>{t('canvas.inspector.preparing')}</Busy> : <><PaintBrush size={15} weight="fill" />{t('canvas.inspector.draw')}</>}</button>
         </div>
         {!portrait && <p className="inspector-note">{t('canvas.inspector.needPortraitNote')}</p>}
       </section>
@@ -186,7 +186,7 @@ function ViewDrawDialog({ project, view, busy, initial, onClose, onDraw, onEditN
       </div>
       <label className="field"><span>{redo ? t('canvas.views.dialog.fixLabel') : t('canvas.views.dialog.noteLabel')}</span><textarea rows={3} maxLength={2000} value={note} autoFocus onChange={event => setNote(event.target.value)} placeholder={redo ? t('canvas.views.dialog.fixPlaceholder') : t('canvas.views.dialog.notePlaceholder')} /></label>
       <div className="field"><span>{t('canvas.inspector.count')}</span><div className="count-seg" role="group">{L.variantCounts.map(value => <button type="button" key={value} aria-pressed={count === value} onClick={() => setCount(value)}>×{value}</button>)}</div></div>
-      <button type="submit" className="btn btn-primary btn-lg" disabled={busy}>{busy ? <Busy>{t('canvas.inspector.preparing')}</Busy> : <><Sparkle size={16} weight="fill" />{redo ? t('canvas.views.redraw', { view: label }) : t('canvas.views.draw', { view: label })}</>}</button>
+      <button type="submit" className="btn btn-primary btn-lg" disabled={busy}>{busy ? <Busy>{t('canvas.inspector.preparing')}</Busy> : <><PaintBrush size={16} weight="fill" />{redo ? t('canvas.views.redraw', { view: label }) : t('canvas.views.draw', { view: label })}</>}</button>
     </form>
   </Modal>;
 }

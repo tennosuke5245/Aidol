@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { demoCharacter, newCharacter, validateCharacter, parseCharacterYaml, characterYaml } from '../shared/domain.mjs';
+import { newCharacter, validateCharacter, parseCharacterYaml, characterYaml } from '../shared/domain.mjs';
+import { legacyDemoCharacter as demoCharacter } from './fixtures/legacy-demo-character.mjs';
 import { compileBrief, dnaRows, hasDna, appearanceLines } from '../shared/prompt-compiler.mjs';
 import { describeChanges, looksChanged, mergeCharacter } from '../shared/character-diff.mjs';
 import { canonChanges } from '../shared/canon.mjs';

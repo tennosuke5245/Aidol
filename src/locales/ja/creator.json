@@ -12,25 +12,21 @@
     "species": "種族"
   },
   "hints": {
-    "persona": "名前、性格、ストーリー。書き方に迷ったら AI に任せましょう。",
-    "body": "年齢感、頭身、体型、肌の色。",
-    "hair": "クリックで選びます。色・メッシュ・ディテールは下で選べます。",
-    "face": "表情、目の形、眉、目（オッドアイも可）、顔の特徴。",
-    "outfit": "スタイルを選んだら、キャラクターのカラーパレットから色を決めます。",
-    "color": "キャラクター専用の色です。衣装や小物の色はここから選びます。",
+    "outfit": "服の色は、このキャラクターのカラーパレットから選びます。",
+    "color": "このキャラクターのカラーパレットです。衣装や小物の色はここから選びます。",
     "gear": "パーツごとに着脱でき、単体のデザイン画も描けます。",
-    "style": "ダイヤルを回して、絵の雰囲気を調整します。",
-    "species": "種族を選ぶと特徴がまとめて付きます。耳・角・しっぽ・翼は下で細かく調整できます。"
+    "style": "ここで画風を調整します。形、塗り、色の三つに分かれています。",
+    "species": "種族を選ぶと、耳や角、しっぽがまとめて入ります。下で一つずつ変えられます。"
   },
   "stage": {
     "label": "キャラクター",
-    "previewTitle": "{{name}}・立ち絵",
+    "previewTitle": "{{name}}の立ち絵",
     "zoom": "立ち絵を拡大",
     "portraitAlt": "{{name}}の立ち絵",
     "changedTitle": "この立ち絵のあとで見た目の設定が変わっています",
     "changedHint": "「{{button}}」を押すと新しい設定で描き直します",
     "portraitTitle": "立ち絵",
-    "portraitHint": "クリックで拡大。見た目を調整したら、「{{button}}」で新しい 1 枚を描きます",
+    "portraitHint": "クリックで拡大",
     "emptyTitle": "まだ立ち絵がありません",
     "emptyHint": "外見を選んでから「{{button}}」を押してください",
     "canonAlt": "{{name}} の決定稿",
@@ -40,29 +36,29 @@
     "outfitHint": "この衣装の立ち絵です。メインの立ち絵は「{{main}}」です。",
     "outfitEmptyTitle": "「{{outfit}}」はまだ立ち絵がありません",
     "outfitEmptyHint": "「この衣装を描く」で、立ち絵の顔・髪型・体型のまま服だけこの衣装に替えます",
-    "outfitPreviewTitle": "{{name}}・{{outfit}}",
+    "outfitPreviewTitle": "{{name}}の「{{outfit}}」",
     "outfitAlt": "「{{outfit}}」を着た{{name}}"
   },
   "draw": {
-    "notePlaceholder": "今回描きたいものは？例：かっこいい立ちポーズ、手紙を持っている（任意）",
-    "notePlaceholderFirst": "どんな雰囲気にしますか？例：雨の街に立っている（任意）",
+    "notePlaceholder": "今回描きたいものは？例：かっこいい立ちポーズ、手紙を持っている。空欄でも大丈夫です",
+    "notePlaceholderFirst": "どんな雰囲気にしますか？例：雨の街に立っている。空欄でも大丈夫です",
     "noteLabel": "今回描きたいもの",
     "framing": "画角",
     "count": "一度に描く枚数",
     "preparing": "準備中…",
     "start": "描画開始",
     "first": "最初の立ち絵を描く",
-    "canon": "決定稿どおりに描きます：デザインは変えず、今回の構図とレイアウトだけ",
+    "canon": "決定稿どおりに描きます。デザインは変えず、今回の構図とレイアウトだけ変えます",
     "canonChanges": "今回変えるところ：",
     "canonChange": "{{label}}：{{from}} → {{to}}",
     "canonMore": "ほか {{count}} 件",
     "firstTurnaround": "三面図を描く",
-    "turnaroundNote": "三面図：正面・側面・背面を一枚に描き、採用すると自動で三枚に分けます",
+    "turnaroundNote": "三面図は正面・側面・背面を一枚に描き、採用すると自動で三枚に分かれます",
     "firstFront": "正面を描く",
     "frontNote": "まず正面の全身を描きます。決めたらキャンバスで側面・背面を一枚ずつ描き足すと、自動で三面図にそろいます。",
-    "notePlaceholderFront": "気をつけることは？例：袖は手が隠れる長さ（任意）",
+    "notePlaceholderFront": "気をつけることは？例：袖は手が隠れる長さ。空欄でも大丈夫です",
     "outfit": "この衣装を描く",
-    "notePlaceholderOutfit": "この衣装で気をつけることは？例：袖をまくる（省略可）",
+    "notePlaceholderOutfit": "この衣装で気をつけることは？例：袖をまくる。空欄でも大丈夫です",
     "canonOutfit": "決定稿の顔と髪型のまま、服だけこの衣装に替えます"
   },
   "gear": {
@@ -84,7 +80,7 @@
   "drawPart": {
     "title": "「{{name}}」を描く",
     "subtitle": "立ち絵をもとに、このパーツのデザイン画を単体で描きます。",
-    "note": "今回描きたいもの（任意）",
+    "note": "今回描きたいもの。空欄でも大丈夫です",
     "notePlaceholder": "例：素材を真鍮にして、縁を少し使い込んだ感じに",
     "view": "描く面",
     "views": {
@@ -143,7 +139,7 @@
     "style": "スタイル",
     "styleTitle": "{{label}}：{{hint}}",
     "colors": "配色",
-    "colorOrder": "順に：{{roles}}",
+    "colorOrder": "順に{{roles}}",
     "roles": {
       "outer": "アウター／トップス",
       "inner": "インナー／ボトムス",
@@ -165,7 +161,7 @@
     "use": "用途",
     "general": "一般",
     "delete": "「{{name}}」を削除",
-    "empty": "まだ色がありません。キャラクター専用の色を 4〜8 色決めておくと、衣装や小物の色はここから選べます。",
+    "empty": "まだ色がありません。このキャラクターの色を 4〜8 色決めておくと、衣装や小物の色をここから選べます。",
     "defaultName": "色 {{number}}",
     "add": "色を追加",
     "importHint": "先に髪型・顔立ち・ボディ・種族で色を選んでください",
@@ -177,9 +173,9 @@
     "fromImageFailed": "この画像は読み込めませんでした。別の画像で試してください。",
     "fromImageAdd": "パレットに追加",
     "fromImageAdded": "パレットに追加済み",
-    "fromImageAddAll": "すべて追加（{{count}} 色）",
+    "fromImageAddAll": "{{count}} 色すべて追加",
     "fromImageEmpty": "メインイラストも参考画像もまだありません。描くか参考画像を追加すると、そこから色を取れます。",
-    "fromImageNone": "この画像からははっきりした色が見つかりませんでした（ほとんど背景色かもしれません）。別の画像で試してください。"
+    "fromImageNone": "この画像からははっきりした色が見つかりませんでした。ほとんど背景色かもしれません。別の画像で試してください。"
   },
   "style": {
     "presets": "プリセット",
@@ -197,7 +193,7 @@
     "addReference": "追加",
     "referenceFallback": "参考",
     "removeReference": "この参考画像を外す",
-    "referenceEmpty": "参考画像を置いて、どこを参考にするか書きましょう（線、配色、素材…）",
+    "referenceEmpty": "参考画像を置いて、線、配色、素材のどれを参考にするか書きましょう",
     "roles": {
       "style": "画風",
       "identity": "見た目の特徴",
@@ -206,13 +202,13 @@
       "material": "素材",
       "composition": "構図"
     },
-    "canon": "決定稿・この絵のとおり",
-    "canonOn": "決定稿にする：この絵のとおりに描き、デザインは変えない",
-    "canonOff": "決定稿を解除：ふつうの参考に戻す",
+    "canon": "この絵のとおり",
+    "canonOn": "決定稿にします。この絵のとおりに描き、デザインは変えません",
+    "canonOff": "決定稿を解除して、ふつうの参考画像に戻します",
     "canonBadge": "決定稿"
   },
   "persona": {
-    "aiReady": "AI の提案ができました",
+    "aiReady": "AI の提案",
     "suggestion": "AI の提案",
     "changeCount_other": "{{count}} 項目",
     "showLess": "閉じる",
@@ -232,11 +228,11 @@
     "suggestHair": "{{color}}の{{style}}",
     "suggestEyes": "{{color}}の瞳",
     "remove": "「{{name}}」を削除",
-    "ask": "AI に手伝ってもらう",
+    "ask": "設定を補完",
     "askPlaceholder": "何を足しますか？例：生い立ちを補う、トレードマークの小物をひとつ。空欄なら今のプロフィールをもとに補完します。",
-    "asking": "AI が書いています（ふつう 1〜3 分）…",
-    "askButton": "AI に設定を補完してもらう",
-    "askHint": "AI が書いた内容はまず一覧で表示され、「適用」を押すまで変更されません。",
+    "asking": "書いています（ふつう 1〜3 分）…",
+    "askButton": "AI に補完してもらう",
+    "askHint": "書いた内容はまず一覧で表示され、「適用」を押すまで変更されません。",
     "fillRequest": "今のプロフィール「{{profile}}」をもとに、このキャラクターの設定と見た目を補完してください。",
     "readCanon": "決定稿から外見を書き込む",
     "readCanonHint": "AI が決定稿を見て、髪型・目・衣装・配色など見えている外見を設定に書き込みます。先に一覧で表示され、適用するまで変わりません。",
@@ -255,10 +251,23 @@
     "colorNote": "未設定なら耳としっぽは髪色と同じ",
     "colorFollow": "髪色と同じ",
     "humanHint": "特別な特徴なし",
-    "otherHint": "下の特徴を自由に組み合わせ"
+    "otherHint": "下の特徴を自由に組み合わせ",
+    "feature": {
+      "ears": "{{label}}",
+      "horns": "{{label}}",
+      "tail": "{{label}}",
+      "wings": "{{label}}"
+    },
+    "featureOwn": {
+      "ears": "耳",
+      "horns": "角",
+      "tail": "しっぽ|尾",
+      "wings": "翼|羽"
+    },
+    "kindTitle": "{{label}}：{{hint}}"
   },
   "dice": {
-    "title": "サイコロ：このページをランダムに変える（Ctrl＋Z で元に戻す）",
+    "title": "このページをランダムに変えます。Ctrl＋Z で元に戻せます",
     "label": "「{{page}}」をランダムに変える",
     "done": "このページをランダムに変えました。気に入らなければ元に戻せます。",
     "undo": "元に戻す"
@@ -278,7 +287,7 @@
     "full": "衣装は {{limit}} 着までです。先に 1 着削除してください。",
     "restore": "衣装「{{name}}」を元に戻す",
     "restored": "衣装「{{name}}」を元に戻しました",
-    "drawAll_other": "残りをまとめて描く（あと {{count}} 着）",
+    "drawAll_other": "残り {{count}} 着をまとめて描く",
     "drawAllHint": "全自動で立ち絵をもとに1着ずつ描き、Design QA が各衣装の一番良い1枚を入れます。いつでも止められます。",
     "drawAllNeedsDirect": "まとめて自動で描くには、設定で描き方を「AIDOL が直接描く」にしてください。1着ずつ「この衣装を描く」でも描けます。",
     "drawAllRunning": "全自動が動いています。終わってからもう一度押してください。"

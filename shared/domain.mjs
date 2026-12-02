@@ -183,43 +183,46 @@ export function newCharacter(id, name, brief = '') {
 }
 
 export function demoCharacter() {
-  const character = newCharacter('rin', '凜', '在軌道城市之間送件的信使。沉著、敏銳，重視承諾。');
-  character.persona.traits = ['沉著', '敏銳', '守信'];
-  character.identity = { hair: '銀白短髮', eyes: '琥珀金色', silhouette: '俐落、輕盈的機能服輪廓' };
-  character.style = { id: 'cel-anime', name: '日式賽璐珞', description: '乾淨細線稿、賽璐珞陰影、深藍與青綠配色；服裝結構清楚。', references: [
+  // 範例角色「琳」（2026-11-24 起，取代「凜」；代號沿用 rin）：AIDOL 的看板角色，頭髮與呆毛照 logo。
+  const character = newCharacter('rin', '琳', '在 AIDOL 工作室幫設計師畫草稿的貓耳少年。手很快、愛畫畫，常常偷偷把你畫進速寫裡。');
+  character.persona.traits = ['愛畫畫', '調皮', '專注'];
+  character.identity = { hair: '暖金色蓬亂短髮，頭頂一根往右彎的呆毛', eyes: '清亮的紫色', silhouette: '白襯衫捲袖加深靛藍畫家圍裙，輕快的少年輪廓' };
+  character.style = { id: 'comic-ink', name: '日式美漫', description: '手繪墨線帶自然筆壓、線尾收尖；最深的陰影用硬邊實心黑；平塗，每種材質一個硬邊陰影；暖金、深靛藍、象牙白。', references: [
     { id: 'rin-linework-example', assetId: 'demo-rin-hair', role: 'style', focus: ['線條', '陰影'] },
-    { id: 'rin-material-example', assetId: 'demo-rin-clasp', role: 'material', focus: ['金屬', '配色'] },
+    { id: 'rin-material-example', assetId: 'demo-rin-pen', role: 'material', focus: ['金屬', '配色'] },
   ], directions: {
-    A: { id: 'A', name: '輕渲染', mixer: { composition: 1, detail: 1, hairDetail: 2, rendering: 1, background: 0, accessories: 1, saturation: 2, value: 2, contrast: 2 } },
-    B: { id: 'B', name: '標準', mixer: { composition: 2, detail: 2, hairDetail: 2, rendering: 2, background: 1, accessories: 2, saturation: 2, value: 2, contrast: 2 } },
+    A: { id: 'A', name: '少即是多', mixer: { composition: 1, detail: 1, hairDetail: 1, rendering: 0, background: 0, accessories: 1, saturation: 2, value: 3, contrast: 3 } },
+    B: { id: 'B', name: '標準', mixer: { composition: 2, detail: 2, hairDetail: 1, rendering: 2, background: 1, accessories: 1, saturation: 2, value: 3, contrast: 3 } },
   }, activeDirection: 'A' };
   character.dna = {
-    body: { age: 'youngAdult', headRatio: '7.5', build: 'slim', height: 'tall' },
-    hair: { style: 'layered', length: 'short', volume: 'natural', bangs: 'side', texture: 'soft', color: 'silver', accent: null },
-    face: { mood: 'cool', eyeShape: 'sharp', brows: 'straight', eyeColor: 'amber' },
+    body: { age: 'teen', headRatio: '5.5', build: 'slim', height: 'short' },
+    hair: { style: 'sleepy-messy', length: 'short', volume: 'fluffy', bangs: 'center', texture: 'spiky', color: '#EBB46A', accent: null, extras: ['ahoge'] },
+    face: { mood: 'mischievous', eyeShape: 'round', brows: 'soft', eyeColor: 'violet', shape: 'round', marks: ['blush'] },
+    species: { kind: 'cat', ears: 'cat', tail: 'cat', extras: ['fangs'] },
   };
   character.palette = [
-    { id: 'silver', name: '銀白', hex: '#D8DAE0', use: 'hair' },
-    { id: 'amber', name: '琥珀', hex: '#C28A3E', use: 'eyes' },
-    { id: 'navy', name: '深藍', hex: '#2C3446', use: 'primary' },
-    { id: 'teal', name: '青綠', hex: '#3D8A84', use: 'secondary' },
-    { id: 'brass', name: '黃銅', hex: '#B38B4D', use: 'metal' },
+    { id: 'gold', name: '暖金', hex: '#EBB46A', use: 'hair' },
+    { id: 'violet', name: '紫', hex: '#875FA3', use: 'eyes' },
+    { id: 'indigo', name: '深靛藍', hex: '#2E2F44', use: 'primary' },
+    { id: 'ivory', name: '象牙白', hex: '#F4E6D2', use: 'secondary' },
+    { id: 'pen-gold', name: '筆金', hex: '#D4A24C', use: 'metal' },
     { id: 'ink', name: '墨', hex: '#1F1F23', use: 'accent' },
   ];
-  character.locks = ['銀白短髮', '琥珀金色眼睛', '黃銅月牙扣具'];
+  character.locks = ['暖金色頭髮與往右彎的呆毛', '紫色眼睛', '金色繪圖筆'];
   const definitions = [
-    ['hair', '髮型', 'hair', '銀白短髮與側邊短束。'],
-    ['coat', '機能外套', 'garment', '深藍機能外套，帶青綠滾邊與非對稱扣具。'],
-    ['pants', '長褲', 'garment', '深色修身長褲，便於移動。'],
-    ['boots', '短靴', 'footwear', '深藍短靴與青綠細節。'],
-    ['clasp', '胸前扣具', 'accessory', '黃銅月牙扣具，作為信使的辨識配件。'],
+    ['hair', '髮型', 'hair', '暖金色蓬亂短髮，幾大片尖髮束，頭頂一根往右彎、收尖的呆毛。'],
+    ['shirt', '襯衫', 'garment', '寬鬆的象牙白襯衫，軟領，袖子捲到手肘。'],
+    ['apron', '畫家圍裙', 'garment', '深靛藍吊帶圍裙，下擺一個大口袋；背後兩條肩帶平行往下、不交叉。'],
+    ['shorts', '短褲', 'garment', '象牙白短褲，長度在膝上，後腰有尾巴開口。'],
+    ['shoes', '帆布鞋', 'footwear', '象牙白低筒帆布鞋，深靛藍鞋帶與鞋底。'],
+    ['pen', '金色繪圖筆', 'accessory', '細長的金色繪圖筆，他的招牌小物。'],
   ];
   for (const [id, name, kind, description] of definitions) {
     character.components[id] = { id, name, kind, description, designStatus: 'confirmed', assetId: `demo-rin-${id}` };
     character.adopted[id] = `demo-rin-${id}`;
   }
-  character.outfits.combat.spec = { style: 'traveler', silhouette: 'balanced', layers: 'layered', detail: 'functional', colors: ['navy', 'teal', 'brass'] };
-  character.outfits.combat.equipped = definitions.map(([id]) => ({ id: `${id}-worn`, componentId: id, anchor: ({ hair: '頭部', coat: '軀幹', pants: '下半身', boots: '雙腳', clasp: '外套胸前' })[id], enabled: true }));
+  character.outfits.combat.spec = { style: 'workshop', silhouette: 'balanced', layers: 'layered', detail: 'clean', colors: ['indigo', 'ivory', 'gold'] };
+  character.outfits.combat.equipped = definitions.map(([id]) => ({ id: `${id}-worn`, componentId: id, anchor: ({ hair: '頭部', shirt: '上身', apron: '上身外層', shorts: '下半身', shoes: '雙腳', pen: '右手' })[id], enabled: true }));
   character.adopted.character = 'demo-rin-sheet';
   return character;
 }
