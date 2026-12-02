@@ -36,6 +36,7 @@ const forbiddenPaths = [
   [/^\.qa\//, 'QA 暫存'],
   [/^dist\//, '建置產物'],
   [/^src-tauri\/(target|binaries|resources|gen)\//, '桌面建置產物'],
+  [/^puppet\/target\//, '人偶引擎的建置產物'],
   [/(^|\/)node_modules\//, '相依套件'],
   [/(^|\/)\.env(\.(?!example$)[^/]*)?$/, '環境設定檔'],
   [/\.(exe|dll|msi|pdb|zip|7z|rar)$/i, '執行檔或封裝檔'],

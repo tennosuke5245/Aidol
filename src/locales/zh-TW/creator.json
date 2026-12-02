@@ -12,57 +12,53 @@
     "species": "種族"
   },
   "hints": {
-    "persona": "名字、個性和故事。不知道怎麼寫，就交給 AI。",
-    "body": "年齡、頭身、體型和膚色。",
-    "hair": "點一下選擇；顏色、挑染和細節在下面。",
-    "face": "神情、眼型、眉毛、眼睛（可以異色瞳）和臉部特徵。",
-    "outfit": "選風格，再從角色的色票挑顏色。",
-    "color": "角色專屬的顏色，服裝與配件都從這裡挑。",
+    "outfit": "衣服的顏色從這個角色的色票裡挑。",
+    "color": "這個角色的色票。服裝和配件的顏色都從這裡挑。",
     "gear": "每件裝備可以穿脫，也能單獨畫出設計圖。",
-    "style": "轉動旋鈕，調整畫面的感覺。",
-    "species": "點一個種族就套用它的特徵，再往下細調耳朵、角、尾巴和翅膀。"
+    "style": "這裡調畫風，分成形狀、上色和顏色三組。",
+    "species": "選一個種族，會先套用它的耳朵、角和尾巴，下面可以再改。"
   },
   "stage": {
     "label": "角色",
-    "previewTitle": "{{name}}・正式立繪",
+    "previewTitle": "{{name}}的正式立繪",
     "zoom": "放大正式立繪",
     "portraitAlt": "{{name}}的正式立繪",
     "changedTitle": "外觀設定在這張立繪之後改過",
     "changedHint": "按「{{button}}」用新設定重畫",
     "portraitTitle": "正式立繪",
-    "portraitHint": "點一下放大；調整外觀後，按「{{button}}」畫新的一張",
+    "portraitHint": "點一下可以放大",
     "emptyTitle": "還沒有正式立繪",
     "emptyHint": "先挑外觀，再按「{{button}}」",
     "canonAlt": "{{name}} 的定稿",
     "canonTitle": "這是定稿",
-    "canonHint": "還沒有正式立繪；按「{{button}}」會照這張畫，設計不改",
+    "canonHint": "還沒有正式立繪。按「{{button}}」會照這張畫，設計不改",
     "outfitTitle": "套裝「{{outfit}}」",
-    "outfitHint": "這套的立繪；正式立繪是「{{main}}」那套",
+    "outfitHint": "這是這套的立繪。正式立繪是「{{main}}」那套",
     "outfitEmptyTitle": "「{{outfit}}」還沒有立繪",
-    "outfitEmptyHint": "按「畫這套」：照正式立繪的臉、髮型和身形，換上這套衣服",
-    "outfitPreviewTitle": "{{name}}・{{outfit}}",
+    "outfitEmptyHint": "按「畫這套」，會照正式立繪的臉、髮型和身形，換上這套衣服",
+    "outfitPreviewTitle": "{{name}}穿著「{{outfit}}」",
     "outfitAlt": "{{name}}穿著「{{outfit}}」"
   },
   "draw": {
-    "notePlaceholder": "這次想畫什麼？例如：帥氣的站姿、拿著信件（可不填）",
-    "notePlaceholderFirst": "想要的感覺？例如：站在雨中的城市（可不填）",
+    "notePlaceholder": "這次想畫什麼？例如：帥氣的站姿、拿著信件。可以不填",
+    "notePlaceholderFirst": "想要什麼感覺？例如：站在雨中的城市。可以不填",
     "noteLabel": "這次想畫什麼",
     "framing": "取景",
     "count": "一次畫幾張",
     "preparing": "準備中…",
     "start": "開始繪製",
     "first": "畫第一張立繪",
-    "canon": "照定稿畫：設計不改，只改這次的取景與排版",
+    "canon": "照定稿畫，設計不改，只改這次的取景與排版",
     "canonChanges": "這次要改：",
     "canonChange": "{{label}}：{{from}} → {{to}}",
     "canonMore": "還有 {{count}} 項",
     "firstTurnaround": "畫三視圖",
-    "turnaroundNote": "三視圖：正面・側面・背面畫在同一張，採用後自動拆成三張",
+    "turnaroundNote": "三視圖會把正面、側面、背面畫在同一張，採用後自動拆成三張",
     "firstFront": "畫正面",
-    "frontNote": "先畫正面全身；選好之後在畫布上一張張補畫側面、背面，會自動對齊成三視圖",
-    "notePlaceholderFront": "有要特別注意的嗎？例如：袖子要長到蓋住手（可不填）",
+    "frontNote": "先畫正面全身。選好之後，在畫布上一張張補畫側面和背面，會自動對齊成三視圖",
+    "notePlaceholderFront": "有要特別注意的嗎？例如：袖子要長到蓋住手。可以不填",
     "outfit": "畫這套",
-    "notePlaceholderOutfit": "這套有要特別注意的嗎？例如：袖子捲起來（可不填）",
+    "notePlaceholderOutfit": "這套有要特別注意的嗎？例如：袖子捲起來。可以不填",
     "canonOutfit": "照定稿的長相畫，衣服換成這套"
   },
   "gear": {
@@ -84,7 +80,7 @@
   "drawPart": {
     "title": "繪製「{{name}}」",
     "subtitle": "照著正式立繪，單獨畫出這件裝備的設計圖。",
-    "note": "這次想畫什麼？（可不填）",
+    "note": "這次想畫什麼？可以不填",
     "notePlaceholder": "例如：材質改成黃銅，邊緣磨舊一點",
     "view": "畫哪一面",
     "views": {
@@ -143,7 +139,7 @@
     "style": "風格",
     "styleTitle": "{{label}}：{{hint}}",
     "colors": "配色",
-    "colorOrder": "依序：{{roles}}",
+    "colorOrder": "依序是{{roles}}",
     "roles": {
       "outer": "外套／上衣",
       "inner": "內搭／下身",
@@ -165,21 +161,21 @@
     "use": "用途",
     "general": "一般",
     "delete": "刪除「{{name}}」",
-    "empty": "還沒有顏色。角色專屬的 4–8 個顏色，服裝與配件都從這裡挑。",
+    "empty": "還沒有顏色。先替這個角色挑 4 到 8 個顏色，服裝和配件都從這裡挑。",
     "defaultName": "顏色 {{number}}",
     "add": "新增顏色",
     "importHint": "先在髮型、五官、身形或種族選顏色",
     "import": "帶入角色身上的顏色",
     "fromImage": "從圖片取色",
     "fromImageSource": "取色的圖",
-    "fromImageHint": "點一張圖，自動抓出主要的顏色；點顏色就加進色票。",
+    "fromImageHint": "點一張圖，會自動抓出主要的顏色。再點顏色，就加進色票。",
     "fromImageLoading": "取色中…",
     "fromImageFailed": "這張圖讀不到，換一張試試。",
     "fromImageAdd": "加進色票",
     "fromImageAdded": "已經在色票裡",
-    "fromImageAddAll": "全部加入（{{count}} 個）",
+    "fromImageAddAll": "加入全部 {{count}} 個",
     "fromImageEmpty": "還沒有正式立繪或參考圖。先畫一張或加一張參考圖，就能從圖上取色。",
-    "fromImageNone": "這張圖找不到明顯的顏色（可能整張都是背景色），換一張試試。"
+    "fromImageNone": "這張圖找不到明顯的顏色，可能整張都是背景色。換一張試試。"
   },
   "style": {
     "presets": "快速套用",
@@ -197,7 +193,7 @@
     "addReference": "加入",
     "referenceFallback": "參考",
     "removeReference": "移除這張參考",
-    "referenceEmpty": "放一張參考圖，說明要參考它的哪裡（線條、配色、材質…）",
+    "referenceEmpty": "放一張參考圖，再寫要參考它的線條、配色還是材質",
     "roles": {
       "style": "畫風",
       "identity": "外觀特徵",
@@ -206,13 +202,13 @@
       "material": "材質",
       "composition": "構圖"
     },
-    "canon": "定稿・照這張畫",
-    "canonOn": "設為定稿：照這張畫，不改設計",
-    "canonOff": "取消定稿：改回一般參考",
+    "canon": "照這張畫",
+    "canonOn": "設為定稿，之後都照這張畫，不改設計",
+    "canonOff": "取消定稿，改回一般參考圖",
     "canonBadge": "定稿"
   },
   "persona": {
-    "aiReady": "AI 寫好了",
+    "aiReady": "AI 補完的內容",
     "suggestion": "AI 的建議",
     "changeCount_other": "{{count}} 項",
     "showLess": "收起",
@@ -232,14 +228,14 @@
     "suggestHair": "{{color}}{{style}}",
     "suggestEyes": "{{color}}色眼睛",
     "remove": "移除「{{name}}」",
-    "ask": "讓 AI 幫忙",
+    "ask": "補完設定",
     "askPlaceholder": "想加什麼？例如：補完背景故事、給一個招牌配件。不填就依目前人設補完。",
-    "asking": "AI 正在寫，通常要一到三分鐘…",
-    "askButton": "讓 AI 補完設定",
-    "askHint": "AI 寫好的內容會先列出來，你按「套用」才會改。",
+    "asking": "正在寫，通常要一到三分鐘…",
+    "askButton": "讓 AI 補完",
+    "askHint": "寫好的內容會先列出來，按「套用」才會改。",
     "fillRequest": "依照目前的人設「{{profile}}」，幫我補完這個角色的設定與外觀。",
     "readCanon": "照定稿填外觀",
-    "readCanonHint": "AI 看定稿圖，把髮型、眼睛、服裝、配色等看得到的外觀填進設定；寫好會先列出來，你按套用才會改。",
+    "readCanonHint": "AI 會看定稿圖，把看得到的髮型、眼睛、服裝和配色填進設定。寫好會先列出來，按「套用」才會改。",
     "readCanonRequest": "照定稿圖把看得到的外觀填進設定。",
     "suggestHetero": "異色瞳（右眼{{right}}、左眼{{left}}）"
   },
@@ -255,12 +251,25 @@
     "colorNote": "沒選時，耳朵和尾巴跟髮色",
     "colorFollow": "跟髮色",
     "humanHint": "沒有特別的特徵",
-    "otherHint": "自己搭配下面的特徵"
+    "otherHint": "自己搭配下面的特徵",
+    "feature": {
+      "ears": "{{label}}",
+      "horns": "{{label}}",
+      "tail": "{{label}}",
+      "wings": "{{label}}"
+    },
+    "featureOwn": {
+      "ears": "耳",
+      "horns": "角",
+      "tail": "尾",
+      "wings": "翼|翅"
+    },
+    "kindTitle": "{{label}}：{{hint}}"
   },
   "dice": {
-    "title": "骰一個：隨機換這一頁的選項（Ctrl＋Z 可以復原）",
+    "title": "隨機換這一頁的選項，按 Ctrl＋Z 可以復原",
     "label": "隨機換「{{page}}」的選項",
-    "done": "已經隨機換了這一頁；不喜歡可以復原。",
+    "done": "這一頁已經隨機換過。不喜歡可以復原。",
     "undo": "復原"
   },
   "wardrobe": {
@@ -278,9 +287,9 @@
     "full": "套裝最多 {{limit}} 套，先刪掉一套。",
     "restore": "復原套裝「{{name}}」",
     "restored": "已復原套裝「{{name}}」",
-    "drawAllHint": "用全自動照正式立繪一套一套畫，Design QA 每套挑一張放進衣櫃；隨時可以停下。",
-    "drawAllNeedsDirect": "要在設定裡把畫圖方式改成「AIDOL 直接畫」，才能全部自動畫完；也可以一套一套按「畫這套」。",
+    "drawAllHint": "全自動會照正式立繪一套一套畫，Design QA 每套挑一張放進衣櫃。隨時可以停下。",
+    "drawAllNeedsDirect": "要全部自動畫完，先到設定把畫圖方式改成「AIDOL 直接畫」。也可以一套一套按「畫這套」。",
     "drawAllRunning": "全自動正在跑，跑完再按。",
-    "drawAll_other": "全部畫完（還有 {{count}} 套）"
+    "drawAll_other": "把剩下 {{count}} 套畫完"
   }
 }

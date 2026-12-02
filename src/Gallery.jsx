@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CaretLeft, Check, Crosshair, ArrowClockwise, ArrowCounterClockwise, X, Sparkle, SquareSplitHorizontal, UploadSimple, Crown, DownloadSimple, IdentificationCard, Prohibit, ClockCounterClockwise } from '@phosphor-icons/react';
+import { CaretLeft, Check, Crosshair, ArrowClockwise, ArrowCounterClockwise, X, SquareSplitHorizontal, UploadSimple, Crown, DownloadSimple, IdentificationCard, Prohibit, ClockCounterClockwise, PaintBrush, Tray } from '@phosphor-icons/react';
 import { candidateComparison, canCancelJob, jobPresentation, jobProgress } from '../shared/agent-workspace.mjs';
 import { dateLabel, targetLabel, viewTargetLabel } from './api';
 import { StatusPill } from './ui';
@@ -68,7 +68,7 @@ export function Gallery({ project, busy, onBack, onAdopt, onAdoptMain, onPromote
       </article>)}</section>}
       <input ref={file} className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" tabIndex={-1} aria-label={t('gallery.live.importInput')} onChange={event => { const picked = event.target.files?.[0]; event.target.value = ''; if (picked && importJob.current) onImport(importJob.current, picked); }} />
       {visible.length ? <div className="gallery-grid">{visible.map(({ asset, candidate, adopted, former }) => <Shot key={asset.id} asset={asset} label={adopted === 'main' ? t('common.mainIllustration') : viewTargetLabel(project, asset.targetId, asset.view, asset.expression, asset.outfitId)} onOpen={() => setOpenId(asset.id)}
-        status={adopted ? <StatusPill tone="success">{t(`gallery.adopted.${adopted}`)}</StatusPill> : former ? <StatusPill tone="neutral" icon={ClockCounterClockwise}>{t('gallery.formerMain')}</StatusPill> : candidate?.olderSettings ? <span className="shot-note">{t('gallery.olderSettings')}</span> : null} adopted={Boolean(adopted)} />)}</div> : <div className="empty-state"><Sparkle size={30} weight="light" />{items.length ? <><h3>{t('gallery.empty.filteredTitle')}</h3><p>{t('gallery.empty.filteredBody', { all: t('gallery.filter.all') })}</p></> : <><h3>{t('gallery.empty.title')}</h3><p>{t('gallery.empty.body')}</p></>}</div>}
+        status={adopted ? <StatusPill tone="success">{t(`gallery.adopted.${adopted}`)}</StatusPill> : former ? <StatusPill tone="neutral" icon={ClockCounterClockwise}>{t('gallery.formerMain')}</StatusPill> : candidate?.olderSettings ? <span className="shot-note">{t('gallery.olderSettings')}</span> : null} adopted={Boolean(adopted)} />)}</div> : <div className="empty-state"><Tray size={30} weight="light" />{items.length ? <><h3>{t('gallery.empty.filteredTitle')}</h3><p>{t('gallery.empty.filteredBody', { all: t('gallery.filter.all') })}</p></> : <><h3>{t('gallery.empty.title')}</h3><p>{t('gallery.empty.body')}</p></>}</div>}
     </div>
     {open && <Lightbox project={project} item={open} busy={busy} onClose={() => setOpenId(null)} onAdopt={onAdopt} onAdoptMain={onAdoptMain} onPromote={onPromote} onPreview={onPreview} onRedraw={onRedraw} onRefine={onRefine} onRestoreOutfit={onRestoreOutfit} />}
   </main>;
@@ -179,7 +179,7 @@ function RefineModal({ asset, busy, onClose, onSubmit }) {
         <label className="field"><span>{t('gallery.refine.note')}</span><textarea autoFocus rows={5} value={note} maxLength={2000} onChange={event => setNote(event.target.value)} placeholder={t('gallery.refine.notePlaceholder')} /></label>
         <div className="field"><span>{t('gallery.refine.count')}</span><div className="count-seg" role="group">{L.variantCounts.map(value => <button type="button" key={value} aria-pressed={count === value} onClick={() => setCount(value)}>×{value}</button>)}</div></div>
         {region && <button type="button" className="btn btn-text" onClick={() => setRegion(null)}>{t('gallery.refine.clear')}</button>}
-        <button type="submit" className="btn btn-primary btn-lg" disabled={busy || !ready}>{busy ? <Busy>{t('gallery.refine.preparing')}</Busy> : <><Sparkle size={16} weight="fill" />{t('gallery.refine.submit')}</>}</button>
+        <button type="submit" className="btn btn-primary btn-lg" disabled={busy || !ready}>{busy ? <Busy>{t('gallery.refine.preparing')}</Busy> : <><PaintBrush size={16} weight="fill" />{t('gallery.refine.submit')}</>}</button>
       </form>
     </div>
   </Modal>;

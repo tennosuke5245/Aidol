@@ -1,0 +1,21 @@
+{
+  "menu": "會動的人偶（試作）",
+  "title": "會動的人偶（試作）",
+  "hint": "引擎的試作，現在只有範例角色{{name}}。拉下面的滑桿看他轉頭、閉眼，戳他一下會軟軟地彈回來。",
+  "canvasLabel": "{{name}}的人偶",
+  "loading": "人偶載入中",
+  "noWebgl": "這個瀏覽器不支援 WebGL2，畫不出人偶。",
+  "error": "人偶載入失敗：{{reason}}",
+  "fps": "{{fps}} fps",
+  "idle": "自己動",
+  "follow": "看著游標",
+  "slider": {
+    "yaw": "左右轉",
+    "pitch": "抬頭低頭",
+    "roll": "歪頭",
+    "eyes": "眼睛張開"
+  },
+  "percent": "{{value}}%",
+  "signed": "{{value}}",
+  "reset": "回到正面"
+}

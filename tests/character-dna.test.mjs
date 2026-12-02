@@ -5,7 +5,10 @@ import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { demoCharacter, newCharacter, validateCharacter, parseCharacterYaml, characterYaml } from '../shared/domain.mjs';
+import { newCharacter, validateCharacter, parseCharacterYaml, characterYaml } from '../shared/domain.mjs';
+import { legacyDemoCharacter as demoCharacter } from './fixtures/legacy-demo-character.mjs';
+import { demoCharacter as currentDemoCharacter } from '../shared/domain.mjs';
+import { existsSync } from 'node:fs';
 import { compileBrief, dnaRows, directionOf, hasDna, mixerDiff } from '../shared/prompt-compiler.mjs';
 import { describeChanges } from '../shared/character-diff.mjs';
 import { mixerKeys, mixerPresets, hairStyles } from '../shared/libraries.mjs';
@@ -196,4 +199,13 @@ test('先採用其中一張時，同一輪還在畫的圖仍能傳回來，畫�
     assert.equal((await post(`${route}/progress`, { event: 'finished' }, secret.token)).status, 200);
     await assert.rejects(run(['--image', first]), '畫完後不再收新圖');
   } finally { await running.close(); await rm(directory, { recursive: true, force: true }); }
+});
+
+test('範例角色「琳」：通過 schema，六個裝備與設定稿都有對應的內建圖片', () => {
+  const character = currentDemoCharacter();
+  const parts = ['sheet', ...Object.keys(character.components)];
+  assert.deepEqual(Object.keys(character.components), ['hair', 'shirt', 'apron', 'shorts', 'shoes', 'pen']);
+  assert.equal(validateCharacter(character, new Set(parts.map((part) => `demo-rin-${part}`))).name, '琳');
+  for (const part of parts) assert.ok(existsSync(new URL(`../public/assets/rin-${part}.png`, import.meta.url)), `public/assets/rin-${part}.png`);
+  assert.ok(character.locks.includes('金色繪圖筆'));
 });

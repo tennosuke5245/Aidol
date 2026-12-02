@@ -17,7 +17,9 @@
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "check:oss": "node scripts/check-oss.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "build:puppet": "node scripts/build-puppet.mjs",
+    "check:puppet": "node scripts/build-puppet.mjs --check"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

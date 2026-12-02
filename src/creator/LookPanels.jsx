@@ -62,7 +62,7 @@ export function HairPanel({ draft, edit, outfitId }) {
     setDna(next, 'hair', 'accentStyle', id);
   }, { area: 'hair' });
   return <div className="panel-stack">
-    <div className="chip-row" role="group" aria-label={t('creator.hair.tags')}>{[{ id: 'all', label: t('creator.hair.all') }, ...L.hairTags].map(item => <button type="button" key={item.id} className="chip" aria-pressed={tag === item.id} onClick={() => setTag(item.id)}>{item.label}</button>)}</div>
+    <div className="filter-row" role="group" aria-label={t('creator.hair.tags')}>{[{ id: 'all', label: t('creator.hair.all') }, ...L.hairTags].map(item => <button type="button" key={item.id} className="filter" aria-pressed={tag === item.id} onClick={() => setTag(item.id)}>{item.label}</button>)}</div>
     <div className="tile-grid tile-grid-3">{styles.map(style => <Tile key={style.id} label={style.label} selected={hair.style === style.id}
       onClick={() => edit(next => { setDna(next, 'hair', 'style', style.id); Object.entries(style.defaults).forEach(([key, value]) => setDna(next, 'hair', key, value)); }, { area: 'hair' })}>
       <OptionImage group="hair" id={style.id} />

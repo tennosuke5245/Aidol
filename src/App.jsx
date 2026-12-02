@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { CheckCircle, WarningCircle, X } from '@phosphor-icons/react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { CheckCircle, CircleNotch, WarningCircle, X } from '@phosphor-icons/react';
 import { useStudio } from './useStudio';
 import { CharacterSelect } from './CharacterSelect';
 import { Workspace } from './Workspace';
@@ -17,6 +17,10 @@ import { isAngleView } from '../shared/domain.mjs';
 import { expressionList } from '../shared/expressions.mjs';
 import { isOutfitVariant, mainOutfitId, OUTFIT_LIMIT, removedOutfitSnapshot, restoreOutfit } from '../shared/wardrobe.mjs';
 import { writePreference } from './drafts';
+
+// 會動的人偶（試作）：wasm 與部件圖只在打開時才載入。
+const PuppetLab = lazy(() => import('./puppet/PuppetLab.jsx'));
+const puppetInUrl = () => typeof location !== 'undefined' && new URLSearchParams(location.search).has('puppet');
 
 // 預設的繪製要求用使用者目前的語言寫（Codex 讀得懂各種語言）。
 // 三視圖：有定稿照定稿；已經有正式立繪（補畫三視圖）照立繪的設計；都沒有就照設定畫。
@@ -46,7 +50,7 @@ export function App() {
   // 要捏角色切到某一頁（例如全自動畫完衣櫃後「到服裝頁看」）：捏角色開著的話也會切過去。
   const [creatorFocus, setCreatorFocus] = useState(null);
   const [modal, setModal] = useState(null);
-  const [drawer, setDrawer] = useState(null);
+  const [drawer, setDrawer] = useState(() => (puppetInUrl() ? 'puppet' : null));
   const [chatPending, setChatPending] = useState(false);
   useEffect(() => { if (!studio.loading && studio.rememberedId) setView({ name: 'workspace' }); }, [studio.loading, studio.rememberedId]);
   // 沒選或選的套裝不在這個角色：選正式立繪那套（還沒有正式立繪就是第一套）。
@@ -232,6 +236,7 @@ export function App() {
       onAdd={input => run(() => studio.addExpression(input))} onRemove={removeExpression}
       onOpenJob={setSummonId} onPreview={preview}
       onAutopilot={variants => run(async () => { await studio.startAutopilot({ views: [], variants, expressions: true, ...(outfitId ? { outfitId } : {}) }); notify(t('autopilot.startedFaces')); setDrawer('autopilot'); })} /></Drawer>}
+    {shownDrawer === 'puppet' && <Drawer title={t('puppet.title')} onClose={() => setDrawer(null)}><Suspense fallback={<p className="hint puppet-loading"><CircleNotch size={16} className="spin" />{t('puppet.loading')}</p>}><PuppetLab /></Suspense></Drawer>}
     {shownDrawer === 'history' && project && <Drawer title={t('app.history.title')} onClose={() => setDrawer(null)}><p className="hint">{t('app.history.hint')}</p><HistoryList project={project} busy={busy} onRestore={entry => run(async () => { await studio.restore(entry.id); setDrawer(null); notify(t('app.history.restored')); })} /></Drawer>}
 
     {studio.toast && <div className={`toast ${studio.toast.error ? 'is-error' : ''}`} role={studio.toast.error ? 'alert' : 'status'} key={studio.toast.key}

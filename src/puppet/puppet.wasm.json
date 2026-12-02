@@ -1,0 +1,7 @@
+{
+  "engine": "aidol-puppet",
+  "source": "d0b2a3e3dd1af939622841a5eadc74f233dfa30598783d587c061aff06f9d2bd",
+  "wasm": "30cbd6960645e177b242807c4094f98033cae095dd66f2a6dc4e76753464c309",
+  "bytes": 34569,
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+}

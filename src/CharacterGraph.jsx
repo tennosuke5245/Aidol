@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ReactFlow, Background, BaseEdge, EdgeLabelRenderer, Handle, Position, useReactFlow, useUpdateNodeInternals, ReactFlowProvider, applyNodeChanges } from '@xyflow/react';
-import { Plus, Minus, CornersOut, Sparkle, EyeSlash, Crosshair, Cursor, Hand, Note, TextT, Image, CircleNotch, ArrowClockwise, Check, Clock, CircleDashed, MagnifyingGlassPlus, WarningCircle, Scissors, LockSimple, TShirt, Sneaker, Diamond, Sword, PersonSimple, Package, Crop, UsersThree, PaintBrush, PushPin, Columns, X } from '@phosphor-icons/react';
+import { Plus, Minus, CornersOut, EyeSlash, Crosshair, Cursor, Hand, Note, TextT, Image, CircleNotch, ArrowClockwise, Check, Clock, CircleDashed, MagnifyingGlassPlus, WarningCircle, Scissors, LockSimple, TShirt, Sneaker, Diamond, Sword, PersonSimple, Package, Crop, UsersThree, PaintBrush, PushPin, Columns, X, Record } from '@phosphor-icons/react';
 import { workspaceSummary } from '../shared/agent-workspace.mjs';
 import { canonReferences } from '../shared/canon.mjs';
 import { allViews, extraViews, turnaroundViews } from '../shared/domain.mjs';
@@ -14,8 +14,8 @@ import { getLocale, t, useT } from './i18n';
 import '@xyflow/react/dist/style.css';
 import { readUi, writeUi } from './ui-state';
 
-const statusIcons = { success: Check, amber: Sparkle, blue: Clock, neutral: CircleDashed, error: WarningCircle };
-const kindIcons = { garment: TShirt, footwear: Sneaker, accessory: Diamond, weapon: Sword, hair: Sparkle, body: PersonSimple, other: Package };
+const statusIcons = { success: Check, amber: Record, blue: Clock, neutral: CircleDashed, error: WarningCircle };
+const kindIcons = { garment: TShirt, footwear: Sneaker, accessory: Diamond, weapon: Sword, hair: Scissors, body: PersonSimple, other: Package };
 export const kindNames = () => ({ garment: t('canvas.kind.garment'), footwear: t('canvas.kind.footwear'), accessory: t('canvas.kind.accessory'), weapon: t('canvas.kind.weapon'), hair: t('canvas.kind.hair'), body: t('canvas.kind.body'), other: t('canvas.kind.other') });
 // 名稱、特徵等並列時的分隔符號（繁中、日文用「・」）。
 const joinDot = items => items.filter(Boolean).join(t('canvas.separator'));

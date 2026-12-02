@@ -1,4 +1,4 @@
-import { ArrowCounterClockwise, ArrowClockwise, CaretLeft, Check, CircleNotch, ClockCounterClockwise, DotsThree, DownloadSimple, IdentificationCard, Images, Robot, SlidersHorizontal, Smiley, Translate, Trash, WarningCircle } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, ArrowClockwise, CaretLeft, Check, CircleNotch, ClockCounterClockwise, DotsThree, DownloadSimple, IdentificationCard, Images, PersonArmsSpread, Robot, SlidersHorizontal, Smiley, Translate, Trash, WarningCircle } from '@phosphor-icons/react';
 import { expressionName } from './Expressions';
 import { LanguageOptions, Mark } from './ui';
 import { useT } from './i18n';
@@ -46,6 +46,7 @@ export function Workspace({ studio, project, outfitId, onOutfit, app, mode }) {
           <div className="menu-panel">
             <button type="button" onClick={event => { closeMenu(event); app.openDrawer('history'); }}><ClockCounterClockwise size={16} />{t('workspace.menu.history')}</button>
             <button type="button" onClick={event => { closeMenu(event); app.openSheet(); }}><IdentificationCard size={16} />{t('sheet.menu')}</button>
+            <button type="button" onClick={event => { closeMenu(event); app.openDrawer('puppet'); }}><PersonArmsSpread size={16} />{t('puppet.menu')}</button>
             <a href={`/api/projects/${project.id}/export`} onClick={closeMenu}><DownloadSimple size={16} />{t('workspace.menu.export')}</a>
             <button type="button" onClick={event => { closeMenu(event); app.openDrawer('settings'); }}><SlidersHorizontal size={16} />{t('workspace.menu.settings')}</button>
             <button type="button" className="is-danger" onClick={event => { closeMenu(event); app.askDelete(); }}><Trash size={16} />{t('workspace.menu.delete')}</button>

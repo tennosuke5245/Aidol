@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { LockSimple, MagicWand, Plus, X, Sparkle } from '@phosphor-icons/react';
+import { LockSimple, ListChecks, NotePencil, Plus, X } from '@phosphor-icons/react';
 import { describeChanges, mergeCharacter } from '../../shared/character-diff.mjs';
 import { formatList, getLocale, useT } from '../i18n';
 import { diffText, L } from '../lib-i18n';
 import { resolveColor } from '../../shared/colors.mjs';
 import { Section } from '../ui';
+import { featureLabel } from './SpeciesPanel';
 import { Busy } from '../Panels';
 
 
@@ -42,7 +43,7 @@ export function PersonaPanel({ draft, edit, project, hasPortrait, asking, onAsk,
   const colorOf = (value, list) => resolveColor(value, list, L)?.label;
   // 種族特徵（耳朵、角、尾巴、翅膀）也很適合鎖定：每張都要有。
   const speciesFeatures = [['ears', L.earTypes, 'human'], ['horns', L.hornTypes, 'none'], ['tail', L.tailTypes, 'none'], ['wings', L.wingTypes, 'none']]
-    .map(([key, list, empty]) => (species[key] && species[key] !== empty ? L.findOption(list, species[key])?.label : null)).filter(Boolean);
+    .map(([key, list, empty]) => (species[key] && species[key] !== empty ? featureLabel(t, key, L.findOption(list, species[key])?.label) : null)).filter(Boolean);
   const hetero = face.eyeColor && face.eyeColorLeft && String(face.eyeColorLeft).toUpperCase() !== String(face.eyeColor).toUpperCase();
   const suggestions = [
     hair.color && hair.style && t('creator.persona.suggestHair', { color: colorOf(hair.color, L.hairColors), style: L.findOption(L.hairStyles, hair.style)?.label.toLowerCase() }),
@@ -67,7 +68,7 @@ export function PersonaPanel({ draft, edit, project, hasPortrait, asking, onAsk,
 
   return <div className="panel-stack">
     {proposal && <div className="ai-card" role="region" aria-label={t('creator.persona.suggestion')}>
-      <div className="ai-card-head"><Sparkle size={16} weight="fill" /><b>{t('creator.persona.aiReady')}</b><span>{t('creator.persona.changeCount', { count: changes.length })}</span></div>
+      <div className="ai-card-head"><ListChecks size={16} weight="bold" /><b>{t('creator.persona.aiReady')}</b><span>{t('creator.persona.changeCount', { count: changes.length })}</span></div>
       {proposal.summary && <p className="ai-card-summary">{proposal.summary}</p>}
       <div className="change-groups">{groups.map(group => <section key={group.key} className="change-group" aria-label={group.area}>
         <p className="change-area" aria-hidden="true">{group.area}</p>
@@ -95,7 +96,7 @@ export function PersonaPanel({ draft, edit, project, hasPortrait, asking, onAsk,
 
     <Section title={t('creator.persona.ask')}>
       <textarea rows={3} maxLength={4000} value={ask} disabled={asking} placeholder={t('creator.persona.askPlaceholder')} onChange={event => setAsk(event.target.value)} />
-      <button type="button" className="btn btn-secondary btn-block" disabled={asking} onClick={send}>{asking ? <Busy>{t('creator.persona.asking')}</Busy> : <><MagicWand size={16} />{t('creator.persona.askButton')}</>}</button>
+      <button type="button" className="btn btn-secondary btn-block" disabled={asking} onClick={send}>{asking ? <Busy>{t('creator.persona.asking')}</Busy> : <><NotePencil size={16} />{t('creator.persona.askButton')}</>}</button>
       {canon && !asking && <button type="button" className="btn btn-quiet btn-block" title={t('creator.persona.readCanonHint')} onClick={readCanon}><LockSimple size={15} />{t('creator.persona.readCanon')}</button>}
       <p className="hint">{t('creator.persona.askHint')}</p>
     </Section>

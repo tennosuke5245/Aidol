@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Clock, Sparkle, WarningCircle, CircleDashed, ArrowsClockwise, Translate, X } from '@phosphor-icons/react';
+import { Check, Clock, Record, WarningCircle, CircleDashed, ArrowsClockwise, Translate, X } from '@phosphor-icons/react';
 import { lockupMarkTransform, lockupViewBox, lockupWordTransform, markPath, markViewBox, wordmarkPath, wordmarkViewBox } from './brand';
 import { LOCALES, useLocale, useT } from './i18n';
 
@@ -24,7 +24,7 @@ export function Lockup({ height = 32, className = '' }) {
   </svg>;
 }
 
-const toneIcons = { success: Check, amber: Sparkle, blue: Clock, error: WarningCircle, neutral: CircleDashed };
+const toneIcons = { success: Check, amber: Record, blue: Clock, error: WarningCircle, neutral: CircleDashed };
 // 狀態一律「圖示＋文字」，顏色只是補充。
 // icon：換掉預設的圖示（例如「以前的正式立繪」用時鐘，不用看起來像「等待中」的虛線圈）。
 export function StatusPill({ tone = 'neutral', children, running = false, icon }) {
@@ -32,15 +32,15 @@ export function StatusPill({ tone = 'neutral', children, running = false, icon }
   return <span className={`pill tone-${tone}`}><Icon size={12} weight="bold" className={running ? 'spin-slow' : ''} />{children}</span>;
 }
 
-// 區塊標題：菱形標記＋標題，右側可放補充或操作。
+// 區塊標題：只有文字，右側可放補充或操作（2026-11-24 拿掉金色菱形：金色只留給選取與主要動作）。
 export function Section({ title, aside, children, className = '' }) {
   return <section className={`sec ${className}`}>
-    <header className="sec-head"><h3><i aria-hidden="true" />{title}</h3>{aside && <div className="sec-aside">{aside}</div>}</header>
+    <header className="sec-head"><h3>{title}</h3>{aside && <div className="sec-aside">{aside}</div>}</header>
     {children}
   </section>;
 }
 
-// 選項格：大塊、可預覽、選中時有金色光框。
+// 選項格：大塊、可預覽、選中時有金色外框和勾。
 export function Tile({ selected, onClick, label, sub, children, className = '', disabled, title }) {
   return <button type="button" className={`tile ${className}`} aria-pressed={Boolean(selected)} onClick={onClick} disabled={disabled} title={title || label}>
     {children && <span className="tile-art">{children}</span>}

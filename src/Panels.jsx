@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { X, CircleNotch, Sparkle, UploadSimple, FileCode, Crosshair, ClockCounterClockwise, Trash, LockSimple, ImagesSquare } from '@phosphor-icons/react';
+import { X, CircleNotch, UploadSimple, FileCode, Crosshair, ClockCounterClockwise, Trash, LockSimple, ImagesSquare, Tray, UserPlus } from '@phosphor-icons/react';
 import { clone, dateLabel, errorText } from './api';
 import { getLocale, isSource, t, useT } from './i18n';
 import { legacyHistory } from './history-legacy';
@@ -7,7 +7,7 @@ import { stringify as yamlStringify } from 'yaml';
 import { Mark } from './ui';
 
 export function Busy({ children }) { useT(); return <span className="busy-label"><CircleNotch className="spin" size={16} />{children ?? t('panels.busy')}</span>; }
-export function Empty({ title, children }) { return <div className="empty-state"><Sparkle size={28} weight="light" /><h3>{title}</h3><p>{children}</p></div>; }
+export function Empty({ title, children }) { return <div className="empty-state"><Tray size={28} weight="light" /><h3>{title}</h3><p>{children}</p></div>; }
 
 // actions：標題列右邊、關閉鈕前面的按鈕；className：特殊尺寸（例如全螢幕的並排看）。
 export function Modal({ title, subtitle, children, onClose, wide, actions, className = '' }) {
@@ -74,7 +74,7 @@ export function NewCharacterForm({ busy, onCreate }) {
     {file && <UseChoice canon={canon} onChange={setCanon} />}
     {file && !canon && <label className="field"><span>{t('panels.newCharacter.useFor')}</span><select value={role} onChange={event => setRole(event.target.value)}><option value="identity">{t('panels.newCharacter.role.identity')}</option><option value="style">{t('panels.newCharacter.role.style')}</option><option value="color">{t('panels.newCharacter.role.color')}</option><option value="clothing">{t('panels.newCharacter.role.clothing')}</option></select></label>}
     <p className="hint">{brief.trim() ? t('panels.newCharacter.hintWithBrief') : t('panels.newCharacter.hintEmpty')}</p>
-    <button className="btn btn-primary btn-lg" disabled={busy || !name.trim()}>{busy ? <Busy>{t('panels.newCharacter.creating')}</Busy> : <><Sparkle size={16} weight="fill" />{t('panels.newCharacter.submit')}</>}</button>
+    <button className="btn btn-primary btn-lg" disabled={busy || !name.trim()}>{busy ? <Busy>{t('panels.newCharacter.creating')}</Busy> : <><UserPlus size={16} weight="bold" />{t('panels.newCharacter.submit')}</>}</button>
   </form>;
 }
 
